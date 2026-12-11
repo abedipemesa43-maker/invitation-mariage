@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b5573a">
+<meta name="robots" content="noindex">
+<title>Tegra &amp; Gentille — Invitation de mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#f6efe4;--cr2:#ecdfcb;--te:#b5573a;--te2:#9a4730;--br:#3b2418}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Jost,sans-serif;font-weight:300;background:var(--cr);color:var(--br);line-height:1.7;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+.sc{font-family:Cinzel,serif;letter-spacing:.28em;font-size:.72rem;color:var(--te)}
+h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.2}
+section{padding:5rem 1.4rem;text-align:center;max-width:640px;margin:auto}
+.btn{display:inline-block;font-family:Cinzel,serif;letter-spacing:.18em;font-size:.72rem;padding:.95rem 1.7rem;background:var(--te);color:#fff8ee;border:0;border-radius:40px;text-decoration:none;cursor:pointer;transition:background .8s}
+.btn:hover,.btn:focus-visible{background:var(--te2)}
+:focus-visible{outline:2px solid var(--te);outline-offset:3px}
+
+/* Enveloppe */
+#intro{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 40%,#fbf6ec,var(--cr2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5rem;padding:1rem;transition:opacity 1.6s ease,visibility 1.6s}
+#intro.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(86vw,360px);aspect-ratio:3/2;perspective:1200px;margin-top:5rem}
+.env>*{position:absolute}
+.back{inset:0;background:var(--te2);border-radius:6px;box-shadow:0 18px 40px rgba(59,36,24,.25)}
+.card{left:6%;right:6%;top:5%;height:90%;z-index:2;background:#fffaf1;border:1px solid #e3d3b8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.6rem;transition:transform 1.8s cubic-bezier(.3,.7,.2,1) 1s}
+.card .sc{font-size:.55rem}
+.card .gn{font-family:'Pinyon Script',cursive;font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.2;margin:.3rem 0;overflow-wrap:anywhere}
+.card .pn{font-family:'Bodoni Moda',serif;font-size:.85rem}
+.front{inset:0;z-index:3;background:var(--te);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);border-radius:6px}
+.flap{left:0;right:0;top:0;height:58%;z-index:4;background:#c4684a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.1s ease,z-index 0s}
+.seal{left:50%;top:58%;z-index:5;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a3a28,#5a2214);box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.08);display:grid;place-items:center;color:#f0d9b8;font-family:'Pinyon Script',cursive;font-size:1.35rem;transition:opacity .6s,transform .6s}
+.env.open .flap{transform:rotateX(180deg);z-index:1;transition:transform 1.1s ease,z-index 0s .5s}
+.env.open .seal{opacity:0;transform:scale(.6)}
+.env.open .card{transform:translateY(-62%)}
+#intro .btn:disabled{opacity:.5;cursor:default}
+
+/* Site */
+#site{opacity:0;transition:opacity 2.2s ease}
+#site.show{opacity:1}
+.hero{position:relative;min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff8ee;overflow:hidden;padding:2rem 1.2rem}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 26s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(59,36,24,.4),rgba(59,36,24,.7))}
+.hero>*:not(img){position:relative;z-index:1}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .sc{color:#f0d9b8}
+.names{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3.4rem,17vw,5.6rem);line-height:1.1;margin:1rem 0}
+.date{font-family:'Bodoni Moda',serif;font-size:1.15rem;margin-bottom:1.4rem}
+.welcome{max-width:30ch;font-size:1.05rem;margin-bottom:2.2rem}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;width:min(100%,340px)}
+.cd div{border:1px solid rgba(240,217,184,.6);padding:.8rem .2rem}
+.cd b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:1.8rem;line-height:1.1}
+.cd span{font-family:Cinzel,serif;font-size:.55rem;letter-spacing:.12em}
+.guest{margin-bottom:2rem}
+.guest .sc{color:#f0d9b8;font-size:.62rem}
+.guest .gn{font-family:'Pinyon Script',cursive;font-size:2.4rem;line-height:1.2;overflow-wrap:anywhere}
+.guest .tb{font-family:Cinzel,serif;letter-spacing:.2em;font-size:.8rem;color:#f0d9b8}
+.guest .tb b{font-weight:500;color:#fff8ee}
+.tl{list-style:none;margin-top:2.5rem;border-left:1px solid var(--te);margin-left:.8rem;text-align:left}
+.tl li{padding:0 0 2.4rem 1.6rem;position:relative}
+.tl li::before{content:"";position:absolute;left:-5px;top:.8rem;width:9px;height:9px;border-radius:50%;background:var(--te)}
+.tl .h{font-family:'Bodoni Moda',serif;font-size:2.2rem;color:var(--te);line-height:1.2}
+.tl .t{font-family:Cinzel,serif;letter-spacing:.14em;font-size:.95rem}
+.lieu{background:var(--cr2);border-top:3px solid var(--te);padding:2rem 1.3rem;margin-top:1.5rem}
+.lieu h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:1.5rem;margin:.5rem 0 .8rem;line-height:1.25}
+.lieu p{font-size:.98rem}
+footer{background:var(--br);color:var(--cr);text-align:center;padding:5rem 1.4rem calc(4rem + env(safe-area-inset-bottom))}
+footer .m{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.3rem;max-width:20ch;margin:0 auto 1.5rem}
+footer .in{font-family:'Pinyon Script',cursive;font-size:3rem;color:#e3a98d;line-height:1.2}
+footer .sc{color:#e3a98d}
+
+#mu{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,248,238,.6);background:var(--te);color:#fff8ee;font-size:1.2rem;cursor:pointer;opacity:0;visibility:hidden;transition:opacity 2s ease 2s,background .6s}
+#mu.on{opacity:.92;visibility:visible}#mu.off{background:var(--br);text-decoration:line-through}
+/* Animations */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.words.in .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}.w>span{transform:none}
+}
+</style>
+</head>
+<body class="lock">
+
+<div id="intro">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="card"><span class="sc">Vous êtes invité(e)</span><span class="gn" id="cardName"></span><span class="pn" data-t="prenoms"></span></div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal" data-t="initiales" aria-hidden="true"></div>
+  </div>
+  <button class="btn" id="openBtn" type="button">Ouvrir notre invitation</button>
+</div>
+
+<main id="site">
+  <section class="hero">
+    <img src="" alt="Tegra et Gentille" id="photo" fetchpriority="high">
+    <h1 class="names reveal" style="transition-delay:.2s" data-t="prenoms"></h1>
+    <p class="date reveal" style="transition-delay:.4s" data-t="dateTexte"></p>
+    <p class="welcome reveal" style="transition-delay:.6s" data-t="accueil"></p>
+    <div class="guest reveal" style="transition-delay:.7s"><p class="sc">INVITATION POUR</p><p class="gn" id="gn"></p><p class="tb" id="gt">Table <b id="gtv"></b></p></div>
+    <div class="cd reveal" style="transition-delay:.8s" aria-live="off">
+      <div><b id="d">0</b><span>JOURS</span></div><div><b id="h">0</b><span>HEURES</span></div>
+      <div><b id="m">0</b><span>MINUTES</span></div><div><b id="s">0</b><span>SECONDES</span></div>
+    </div>
+  </section>
+
+  <section id="programme">
+    <h2 class="words" data-t="progTitre"></h2>
+    <ul class="tl" id="tl"></ul>
+  </section>
+
+  <section id="lieu">
+    <h2 class="words" data-t="lieuTitre"></h2>
+    <div id="lieux"></div>
+  </section>
+
+  <footer>
+    <p class="m reveal" data-t="merci"></p>
+    <p class="in reveal" data-t="initiales"></p>
+    <p class="sc reveal" data-t="hashtag"></p>
+  </footer>
+</main>
+<button id="mu" type="button" aria-label="Activer ou couper la musique">♪</button>
+
+<script>
+/* ============ TEXTES À MODIFIER ============ */
+const CONFIG={
+  prenoms:"Tegra & Gentille",
+  initiales:"T & G",
+  hashtag:"#TegraEtGentille",
+  dateTexte:"Jeudi 24 décembre 2026",
+  dateCible:"2026-12-24T08:00:00",
+  photo:"/photos/couple.jpg",
+  accueil:"Avec une immense joie, nous vous invitons à partager le plus beau jour de notre vie.",
+  progTitre:"Le programme",
+  lieuTitre:"Les lieux",
+  musique:"", // vide = mélodie douce intégrée. Pour votre chanson : "/musique/melodie.mp3"
+  merci:"Merci de faire partie de notre histoire",
+  programme:[
+    {h:"08H00",t:"Mariage civil"},
+    {h:"14H00",t:"Bénédiction nuptiale"},
+    {h:"20H00",t:"Soirée dansante"}
+  ],
+  lieux:[
+    {type:"Mariage civil · 08H00",nom:"Commune Ruashi",lignes:[]},
+    {type:"Bénédiction nuptiale · 14H00",nom:"Église Jésus est le Rocher",
+     lignes:["Q : La Vallée","Av : Église Méthodiste Ngoie Mulunda","Réf : 2 parcelles après la Résidence Grâce sur Grâce"]},
+    {type:"Soirée · 20H00",nom:"Arrêt Transit",
+     lignes:["Réf : après Église Garengaze","Bâtiment en étage La Référence Building"]}
+  ]
+};
+/* ============================================ */
+
+const C=CONFIG,$=s=>document.querySelector(s),
+rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=C[e.dataset.t]);
+$('#photo').src=C.photo;
+
+// Invité : le lien porte son nom →  votre-site.vercel.app/Famille-Mukendi/Rose
+// (ancien format toujours accepté : ?nom=...&table=...)
+const q=new URLSearchParams(location.search),
+dec=x=>{try{x=decodeURIComponent(x)}catch(e){}return x.split('--').map(y=>y.replace(/-/g,' ')).join('-')},
+seg=location.pathname.split('/').filter(x=>x&&!/\.html?$/i.test(x)),
+nom=(seg[0]?dec(seg[0]):q.get('nom')||'').trim().slice(0,60),
+table=(seg[1]?dec(seg[1]):q.get('table')||'').trim().slice(0,40);
+$('#cardName').textContent=$('#gn').textContent=nom||'Chers invités';
+if(table)$('#gtv').textContent=table;else $('#gt').hidden=true;
+
+// Programme & lieux
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#tl').innerHTML=C.programme.map(p=>`<li class="reveal"><div class="h">${esc(p.h)}</div><div class="t">${esc(p.t.toUpperCase())}</div></li>`).join('');
+$('#lieux').innerHTML=C.lieux.map(l=>`<article class="lieu reveal"><p class="sc">${esc(l.type)}</p><h3>${esc(l.nom)}</h3>${l.lignes.map(x=>`<p>${esc(x)}</p>`).join('')}</article>`).join('');
+
+// Titres mot par mot
+document.querySelectorAll('.words').forEach(h=>{
+  h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="transition-delay:${i*.18}s">${esc(w)}</span></span>`).join(' ');
+});
+
+// Compte à rebours
+const target=new Date(C.dateCible).getTime();
+function tick(){
+  let t=Math.max(0,target-Date.now()),p=n=>String(n).padStart(2,'0');
+  $('#d').textContent=Math.floor(t/864e5);$('#h').textContent=p(Math.floor(t/36e5)%24);
+  $('#m').textContent=p(Math.floor(t/6e4)%60);$('#s').textContent=p(Math.floor(t/1e3)%60);
+}
+tick();setInterval(tick,1000);
+
+// Apparition au défilement
+function startReveal(){
+  const els=document.querySelectorAll('.reveal,.words');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach(e=>io.observe(e));
+}
+
+// Musique
+let actx,audio,timer,playing=false;
+function synth(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  actx=new AC();const out=actx.createGain();out.gain.value=.2;
+  const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+  const dl=actx.createDelay();dl.delayTime.value=.5;const fb=actx.createGain();fb.gain.value=.4;
+  lp.connect(out);out.connect(actx.destination);out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(actx.destination);
+  // accords : [basse, [arpège], [2 notes de mélodie]]
+  const P=[[146.83,[293.66,369.99,440],[739.99,659.25]],[110,[220,277.18,329.63],[587.33,554.37]],
+   [123.47,[246.94,293.66,369.99],[493.88,440]],[92.5,[185,220,277.18],[493.88,554.37]],
+   [98,[196,246.94,293.66],[587.33,493.88]],[146.83,[293.66,369.99,440],[739.99,587.33]],
+   [98,[196,246.94,293.66],[493.88,587.33]],[110,[220,277.18,329.63],[554.37,659.25]]];
+  const note=(f,t,v,d)=>{
+    for(const[m,x]of[[1,1],[2,.12]]){const o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(v*x,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+      o.connect(g);g.connect(lp);o.start(t);o.stop(t+d+.1)}};
+  let i=0,next=actx.currentTime+.3;
+  timer=setInterval(()=>{while(next<actx.currentTime+.7){
+    const c=P[Math.floor(i/8)%8],k=i%8;
+    if(k===0)note(c[0],next,.55,4);
+    note(c[1][[0,1,2,1,2,1,2,1][k]],next,.2,2);
+    if(k===0||k===4)note(c[2][k/4],next,.42,3);
+    next+=.6;i++}},120);
+}
+function startMusic(){
+  if(C.musique){audio=new Audio(C.musique);audio.loop=true;audio.volume=.5;audio.play().catch(()=>{})}else synth();
+  playing=true;
+}
+function toggleMusic(){
+  playing=!playing;$('#mu').classList.toggle('off',!playing);
+  if(audio)playing?audio.play():audio.pause();
+  if(actx)playing?actx.resume():actx.suspend();
+}
+$('#mu').addEventListener('click',toggleMusic);
+document.addEventListener('visibilitychange',()=>{
+  if(!playing)return;const on=!document.hidden;
+  if(audio)on?audio.play().catch(()=>{}):audio.pause();
+  if(actx)on?actx.resume():actx.suspend();
+});
+
+// Ouverture de l'enveloppe
+$('#openBtn').addEventListener('click',function(){
+  this.disabled=true;startMusic();$('#mu').classList.add('on');$('#env').classList.add('open');
+  setTimeout(()=>{
+    $('#site').classList.add('show');$('#intro').classList.add('gone');
+    document.body.classList.remove('lock');startReveal();
+    setTimeout(()=>$('#intro').remove(),2000);
+  },rm?200:3600);
+});
+</script>
+</body>
+</html>

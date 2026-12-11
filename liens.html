@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Générateur de liens d’invitation</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6efe4;color:#3b2418;max-width:640px;margin:auto;padding:1.2rem;line-height:1.5}
+h1{font-size:1.4rem;margin-bottom:.5rem}textarea,input{width:100%;font:inherit;padding:.7rem;border:1px solid #b5573a;border-radius:8px;background:#fffaf1;margin:.4rem 0 1rem}
+textarea{min-height:170px}button,a.b{font:inherit;background:#b5573a;color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;cursor:pointer;text-decoration:none;display:inline-block}
+.r{background:#ecdfcb;border-radius:10px;padding:.8rem;margin-top:.8rem}.r small{display:block;word-break:break-all;margin:.3rem 0 .6rem;color:#6b4a3a}.r b{display:block}
+</style></head><body>
+<h1>Liens d’invitation personnalisés</h1>
+<label>Adresse de votre site</label><input id="base" placeholder="https://votre-site.vercel.app/">
+<label>Un invité par ligne : <b>Nom ; Table</b></label>
+<textarea id="list" placeholder="Famille Mukendi ; Rose&#10;Papa Jean ; Ivoire&#10;Esther Kasongo ; Terracotta"></textarea>
+<button id="go">Créer les liens</button> <button id="all" hidden>Copier tout</button>
+<div id="out"></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#base').value=new URL('./',location.href).href;
+let lines=[];
+$('#go').onclick=()=>{
+  const base=$('#base').value.trim().replace(/index\.html$/,'').replace(/\/?$/,'/');
+  lines=[];$('#out').innerHTML='';
+  $('#list').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const [n,t='']=l.split(';').map(x=>x.trim());
+    const sl=x=>encodeURIComponent(x.replace(/\//g,' ').trim().replace(/-/g,'--').replace(/\s+/g,'-'));
+    const url=base+sl(n)+(t?'/'+sl(t):'');
+    lines.push(n+'\t'+t+'\t'+url);
+    const d=document.createElement('div');d.className='r';
+    const b=document.createElement('b');b.textContent=n+(t?' — Table '+t:'');
+    const s=document.createElement('small');s.textContent=url;
+    const c=document.createElement('button');c.textContent='Copier';c.onclick=()=>{navigator.clipboard.writeText(url);c.textContent='Copié ✓'};
+    const w=document.createElement('a');w.className='b';w.textContent='WhatsApp';w.target='_blank';
+    w.href='https://wa.me/?text='+encodeURIComponent('Bonjour '+n+', nous avons la joie de vous inviter à notre mariage. Votre invitation personnelle : '+url);
+    d.append(b,s,c,' ',w);$('#out').append(d);
+  });
+  $('#all').hidden=!lines.length;
+};
+$('#all').onclick=e=>{navigator.clipboard.writeText(lines.join('\n'));e.target.textContent='Copié ✓'};
+</script></body></html>
